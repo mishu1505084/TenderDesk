@@ -3,21 +3,21 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // Only these Google accounts can open or change the register.
-    // Replace the example address and add one line per person.
+    // Add one line per person, with a comma after every line except the last.
     function allowed() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-          "you@gmail.com",
-          "colleague@gmail.com"
+          "you@gmail.com"
         ];
     }
 
-    match /tenders/{id} {
-      allow read, write: if allowed();
+    // Tenders, vessels, contacts and any list added later.
+    match /{list}/{id} {
+      allow read, write: if allowed() && list != "users";
     }
 
-    // Display names shown beside remarks.
+    // Display names shown beside remarks. Each person can only change their own.
     match /users/{uid} {
       allow read: if allowed();
       allow write: if allowed() && request.auth.uid == uid;

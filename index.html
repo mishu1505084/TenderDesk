@@ -194,6 +194,42 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:900px){.calgrid{grid-template-columns:minmax(0,1fr)}.day{min-height:70px}.ev{font-size:10.5px}}
 @media (max-width:560px){.day .ev{padding:1px 3px}.month .dow{padding:4px;font-size:10px}.addrem{grid-template-columns:minmax(0,1fr)}.re{grid-template-columns:minmax(0,1fr)}.calhead h2{min-width:0}}
 .m-only{display:none}
+/* directory */
+.dirhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dirhead h2{font-family:var(--display);font-size:26px;margin:0}
+.dirhead .seg{margin-left:auto}
+.seedbox{background:var(--panel);border:1px dashed var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.seedbox p{margin:0;flex:1 1 280px;min-width:0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vcard:hover{border-color:var(--muted)}
+.vcard h3{font-family:var(--display);font-size:21px;margin:0;line-height:1.1}
+.vcard .eqs{display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0}
+.vcard .eqs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcard .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.mchip{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:1px 6px;border-radius:4px;background:var(--soft);color:var(--ink);margin:0 4px 3px 0}
+.eqtable{display:flex;flex-direction:column;gap:6px}
+.eqtable:empty{display:none}
+.eq{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 56px minmax(0,1fr) 34px;gap:6px;align-items:center}
+.eq input{padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%;min-width:0}
+.eqhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 56px minmax(0,1fr) 34px;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 2px 4px}
+.lt{display:flex;flex-direction:column}
+.lt button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:7px 2px;cursor:pointer;width:100%}
+.lt button:hover{background:var(--soft)}
+.cgroup{margin-bottom:16px}
+.cgroup h3{font-family:var(--display);font-size:20px;margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
+.cgroup h3 span{font-family:var(--body);font-size:13px;color:var(--muted);font-weight:500}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ccard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ccard:hover{border-color:var(--muted)}
+.ccard b{font-size:15px}
+.ccard .ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ccard .ph a,.fu a{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13px;background:var(--panel)}
+.ccard .em{font-size:12.5px;color:var(--muted);word-break:break-all}
+.secttag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px;background:var(--proc-bg);color:var(--proc);margin-right:6px}
+.fu{background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.fu .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:3px 0}
+.vlinks{display:flex;gap:6px;flex-wrap:wrap}
 .agenda{scroll-margin-top:70px}
 @media (max-width:720px){
   input,select,textarea{font-size:16px}
@@ -216,8 +252,16 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   td[data-c=prec]::before{content:"Received ৳ ";color:var(--muted);font-size:12px}
   td[data-c=pact]{order:11;grid-column:1/-1;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
   td[data-c=pact] .btn{flex:1;margin:0;font-size:14px}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:15;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(10,30,40,.08)}
-  .tab{min-height:44px;padding:8px 4px;border-radius:8px;text-align:center;white-space:nowrap}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:15;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(10,30,40,.08)}
+  .tab{min-height:44px;padding:8px 2px;border-radius:8px;text-align:center;white-space:nowrap;font-size:13px}
+  .dirhead .seg{margin-left:0;width:100%}
+  .dirhead .seg button{flex:1}
+  .eqhead{display:none}
+  .eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:8px;padding:8px}
+  .eq .e-cat{grid-column:1/3;grid-row:1}.eq .e-del{grid-column:3;grid-row:1}
+  .eq .e-make{grid-column:1;grid-row:2}.eq .e-model{grid-column:2/4;grid-row:2}
+  .eq .e-serial{grid-column:1;grid-row:3}.eq .e-qty{grid-column:2/4;grid-row:3}
+  .eq .e-loc{grid-column:1/4;grid-row:4}
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px)}
   .btn{min-height:42px}
@@ -289,6 +333,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <button class="tab" id="tab-list" role="tab" data-view="list" aria-selected="true">Tenders</button>
     <button class="tab" id="tab-cal" role="tab" data-view="cal" aria-selected="false">Calendar</button>
     <button class="tab" id="tab-pay" role="tab" data-view="pay" aria-selected="false">Payments</button>
+    <button class="tab" id="tab-dir" role="tab" data-view="dir" aria-selected="false">Directory</button>
     <button class="tab new" id="tab-new" role="tab" data-view="new" aria-selected="false">+ New<span class="t-long"> tender</span></button>
   </nav>
 </div></header>
@@ -360,6 +405,32 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="more"><button class="btn" id="pMore" hidden>Show more</button></div>
   </section>
 
+  <section id="view-dir" hidden>
+    <div class="dirhead"><h2>Navy directory</h2>
+      <div class="seg" id="dirMode"><button type="button" data-m="vessels" aria-pressed="true">Vessels &amp; equipment</button><button type="button" data-m="contacts" aria-pressed="false">Contacts</button></div></div>
+    <div class="status-line warn" id="dirWarn" hidden></div>
+    <div id="dirVessels">
+      <div class="toolbar">
+        <input class="search" id="vq" type="search" placeholder="Search vessel, engine model, serial no.…">
+        <select class="f" id="vBase" aria-label="Field"><option value="">All fields</option></select>
+        <button class="btn primary" id="vAdd" type="button">+ Add vessel</button>
+      </div>
+      <div id="vSeed"></div>
+      <div class="vgrid" id="vList"></div>
+      <div class="empty" id="vEmpty" hidden></div>
+    </div>
+    <div id="dirContacts" hidden>
+      <div class="toolbar">
+        <input class="search" id="cq" type="search" placeholder="Search name, designation, section, phone…">
+        <select class="f" id="cField" aria-label="Field"><option value="">All fields</option></select>
+        <select class="f" id="cSect" aria-label="Section"><option value="">All sections</option></select>
+        <button class="btn primary" id="cAdd" type="button">+ Add contact</button>
+      </div>
+      <div id="cList"></div>
+      <div class="empty" id="cEmpty" hidden></div>
+    </div>
+  </section>
+
   <section id="view-new" hidden>
     <form class="formcard" id="newForm" autocomplete="off">
       <h2>New tender</h2>
@@ -388,7 +459,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </section>
 </main>
 
-<datalist id="dl-customer"></datalist><datalist id="dl-base"></datalist><datalist id="dl-fy"></datalist><datalist id="dl-item"></datalist><datalist id="dl-engine"></datalist><datalist id="dl-competitor"></datalist>
+<datalist id="dl-customer"></datalist><datalist id="dl-base"></datalist><datalist id="dl-fy"></datalist><datalist id="dl-item"></datalist><datalist id="dl-engine"></datalist><datalist id="dl-competitor"></datalist><datalist id="dl-field"></datalist><datalist id="dl-section"></datalist><datalist id="dl-vessel"></datalist><datalist id="dl-eqcat"></datalist><datalist id="dl-make"></datalist>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Tender file"></aside>
@@ -468,11 +539,14 @@ function renderPaySect(id) {
     <div class="note">${n} of ${STEPS.length} completed${nx >= 0 ? ` · waiting at <b>${nx + 1}. ${esc(STEPS[nx])}</b>` : " · all steps completed"}. Tap a step to tick or untick it.</div>
     <div class="pbar"><i style="width:${n / STEPS.length * 100}%"></i></div>
     <div class="steps">${STEPS.map((s, i) => { const d = t.paySteps && t.paySteps["s" + i]; return `<button type="button" class="step${d ? " on" : i === nx ? " cur" : ""}" data-step="${i}" aria-pressed="${!!d}"><span class="sn">${d ? "✓" : i + 1}</span><span class="sl">${esc(s)}<small>${d ? "done " + fmtD(d.at) : i === nx ? "waiting here" : ""}</small></span></button>`; }).join("")}</div>
+    ${nx >= 0 ? followUpHtml(t, STEPS[nx]) : ""}
     <div class="psub">Payment remarks and issues</div>
     <div class="addrem"><select id="psStep" aria-label="Step this remark is about"><option value="">Not about a specific step</option>${STEPS.map((s, i) => `<option value="${i}"${i === nx ? " selected" : ""}>About step ${i + 1}. ${esc(s)}</option>`).join("")}</select>
       <textarea id="psText" placeholder="e.g. File returned from DTS, vessel receipt copy missing"></textarea></div>
     <div class="actions" style="margin-top:0;margin-bottom:6px"><button type="button" class="btn primary" id="psAdd">Add payment remark</button></div>
     <div class="timeline">${prem.map(r => `<div class="re"><div class="when">${fmtD(r.at)}</div><div>${stepTag(r)}<span class="txt">${esc(r.text)}</span> <div class="by">${esc(whoOf(r))}</div></div><div></div></div>`).join("") || '<p class="sub">No payment remarks yet.</p>'}</div>`;
+  const fuAdd = box.querySelector("[data-fuadd]");
+  if (fuAdd) fuAdd.onclick = () => openContact(null, {section: fuAdd.dataset.fuadd, field: t.base, returnTo: id});
   box.querySelectorAll(".step").forEach(b => b.onclick = async () => {
     const cur = byId.get(id), i = +b.dataset.step, was = stepDone(cur, i);
     b.disabled = true;
@@ -773,7 +847,7 @@ function openTender(id, focus) {
       <button class="x" id="dClose" aria-label="Close">×</button></div>
     <div class="dbody">
       <div class="sect"><h3>Result</h3><div class="seg" id="dResult">${RESULTS.map(r => `<button type="button" aria-pressed="${t.result === r}" data-r="${r}">${r}</button>`).join("")}</div></div>
-      ${hasSteps(t) ? '<div class="sect" id="paySect"></div>' : ""}<div class="sect"><h3>Competitors</h3><div class="comps" id="compBox">${comps(t).map(compRowHtml).join("")}</div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="compAdd">+ Add competitor</button><span class="note" id="compRank"></span></div></div>
+      ${vesselLinks(t)}${hasSteps(t) ? '<div class="sect" id="paySect"></div>' : ""}<div class="sect"><h3>Competitors</h3><div class="comps" id="compBox">${comps(t).map(compRowHtml).join("")}</div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="compAdd">+ Add competitor</button><span class="note" id="compRank"></span></div></div>
       <div class="sect"><h3>Remarks &amp; updates</h3>
         <div class="addrem">
           <select id="rKind" aria-label="Remark type">${KINDS.map(k => `<option>${k}</option>`).join("")}</select>
@@ -833,6 +907,7 @@ function openTender(id, focus) {
   };
   if (!canWrite) dr.querySelectorAll("input,select,textarea,.seg button,#rAdd,#dDelete,#compAdd,.c-del").forEach(el => el.disabled = true);
   renderPaySect(id);
+  dr.querySelectorAll("[data-vessel]").forEach(b => b.onclick = () => openVessel(b.dataset.vessel));
   if (focus === "pay" && $("#paySect")) $("#paySect").scrollIntoView({block: "start"});
 }
 function changes(t) {
@@ -926,20 +1001,356 @@ $("#exportBtn").onclick = async () => {
 /* ---------- views ---------- */
 function go(v) {
   state.view = v; saveUi();
-  ["list","cal","pay","new"].forEach(x => { $("#view-" + x).hidden = x !== v; $("#tab-" + x).setAttribute("aria-selected", x === v); });
-  if (v === "list") renderList(); else if (v === "cal") renderCal(); else if (v === "pay") renderPay(); else $("#n-customer").focus();
+  ["list","cal","pay","dir","new"].forEach(x => { $("#view-" + x).hidden = x !== v; $("#tab-" + x).setAttribute("aria-selected", x === v); });
+  if (v === "list") renderList(); else if (v === "cal") renderCal(); else if (v === "pay") renderPay(); else if (v === "dir") renderDir(); else $("#n-customer").focus();
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.view));
 
 function renderAll() {
   renderGauges(); fillLists();
-  if (state.view === "list") renderList(); else if (state.view === "cal") renderCal(); else if (state.view === "pay") renderPay();
+  if (state.view === "list") renderList(); else if (state.view === "cal") renderCal(); else if (state.view === "pay") renderPay(); else if (state.view === "dir") renderDir();
   if (state.open && !$("#drawer").hidden) {
     const dr = $("#drawer"); const hasDirty = byId.get(state.open) && (Object.keys(changes(byId.get(state.open))).length || ($("#rText")?.value || "").trim() || ($("#psText")?.value || "").trim());
     if (!byId.get(state.open)) closeDrawer();
     else if (!hasDirty) { const sc = dr.querySelector(".dbody")?.scrollTop || 0; openTender(state.open); dr.querySelector(".dbody").scrollTop = sc; }
     else if (!($("#psText")?.value || "").trim()) renderPaySect(state.open);
   }
+}
+
+/* ---------- Navy directory: vessels, equipment, contacts ---------- */
+// Vessels named in tender items. Names only; type, field and equipment are entered by the team.
+const VESSEL_SEED = [
+  ["Shadhinota", ["shadhinota", "shahdhinota", "sahadhinota"]],
+  ["Prottasha", ["prottasha"]],
+  ["Prottoy", ["prottoy"]],
+  ["Bijoy", ["bijoy"]],
+  ["Durgam", ["durgam"]],
+  ["Nishan", ["nishan"]],
+  ["Dhaleshwari", ["dhaleshwari"]],
+  ["Sangram", ["sangram"]],
+  ["Ulka", ["ulka"]],
+  ["Shaheed Daulat", ["daulat", "dawlat"]],
+  ["Shaheed Farid", ["farid"]],
+  ["Shaheed Akhtar Uddin", ["akhtar uddin", "akhter uddin"]],
+  ["Shaheed Mohibullah", ["mohibullah"]],
+  ["Shibsha", ["shibsha"]],
+  ["Sebak", ["sebak", "shebak"]],
+  ["Rupsha", ["rupsha"]],
+  ["Bishkhali", ["bishkhali"]],
+  ["Balaban", ["balaban"]],
+  ["Maasranga", ["maasranga"]],
+  ["Paankouri", ["paankouri"]],
+  ["Gangchil", ["gangchil"]],
+];
+const EQ_CATS = ["Main engine", "Generator (DG)", "Emergency generator", "Gearbox", "Fire pump", "Bilge pump", "Air compressor", "Steering gear", "Control system", "Other"];
+const SECTIONS = [...new Set([...STEPS, "Vessel (ship staff)", "NSD Store", "Procurement", "Technical / Engineering", "Accounts", "Other"])];
+let vessels = [], contacts = [], vById = new Map(), cById = new Map();
+let dirErr = "", dirLoaded = {vessels: false, contacts: false};
+const dstate = {mode: "vessels", vq: "", vbase: "", cq: "", cfield: "", csect: ""};
+try { const m = localStorage.getItem("td-dir"); if (m === "contacts") dstate.mode = m; } catch (e) {}
+
+const slug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "x";
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const normField = s => String(s || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(" ");
+const sameField = (a, b) => !!a && !!b && normField(a) === normField(b);
+function vAliases(v) {
+  const base = String(v.name || "").replace(/^(BNS|BNT|BN)\s+/i, "");
+  return [...new Set([base, ...(v.aliases || [])].map(a => String(a).trim().toLowerCase()).filter(a => a.length >= 4))];
+}
+const aliasRe = new Map();
+function vMatches(v, text) {
+  const key = v.id + "|" + vAliases(v).join(",");
+  let re = aliasRe.get(key);
+  if (!re) { re = new RegExp("\\b(" + vAliases(v).map(reEsc).join("|") + ")\\b", "i"); aliasRe.set(key, re); }
+  return vAliases(v).length > 0 && re.test(text || "");
+}
+const vesselTenders = v => tenders.filter(t => isNavy(t) && vMatches(v, t.item)).sort((a, b) => (Number(b.sn) || 0) - (Number(a.sn) || 0));
+const vesselsForTender = t => isNavy(t) ? vessels.filter(v => vMatches(v, t.item)) : [];
+const MODEL_RE = /\b(C\d{1,2}(?:\.\d)?|3[0-9]{3}[A-Z]?)\b/g;
+const seenModels = list => [...new Set(list.flatMap(t => (String(t.item || "").toUpperCase().match(MODEL_RE) || [])))];
+const vContacts = v => contacts.filter(c => c.vessel && vMatches(v, c.vessel));
+const eqLine = e => [e.make, e.model].filter(Boolean).join(" ") + (Number(e.qty) > 1 ? " ×" + e.qty : "");
+
+function seedCandidates() {
+  const have = new Set(vessels.map(v => v.id));
+  return VESSEL_SEED.map(([name, aliases]) => {
+    const v = {id: "v-" + slug(name), name, aliases};
+    const ts = vesselTenders(v);
+    const bases = {}; ts.forEach(t => t.base && (bases[t.base] = (bases[t.base] || 0) + 1));
+    v.field = Object.entries(bases).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+    v.count = ts.length;
+    return v;
+  }).filter(v => v.count && !have.has(v.id) && !vessels.some(x => vMatches(x, v.name)));
+}
+
+function fillDirLists() {
+  const opt = arr => arr.map(v => `<option value="${esc(v)}">`).join("");
+  const fields = [...new Set([...tenders.filter(isNavy).map(t => t.base), ...vessels.map(v => v.field), ...contacts.map(c => c.field)].filter(Boolean))].sort();
+  $("#dl-field").innerHTML = opt(fields);
+  $("#dl-section").innerHTML = opt([...new Set([...SECTIONS, ...contacts.map(c => c.section).filter(Boolean)])]);
+  $("#dl-vessel").innerHTML = opt(vessels.map(v => v.name).sort());
+  $("#dl-eqcat").innerHTML = opt(EQ_CATS);
+  $("#dl-make").innerHTML = opt([...new Set(["Caterpillar", ...vessels.flatMap(v => (v.equipment || []).map(e => e.make)).filter(Boolean)])].sort());
+  return fields;
+}
+
+function renderDir() {
+  const fields = fillDirLists();
+  $("#dirMode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === dstate.mode));
+  $("#dirVessels").hidden = dstate.mode !== "vessels";
+  $("#dirContacts").hidden = dstate.mode !== "contacts";
+  const w = $("#dirWarn"); w.hidden = !dirErr; w.textContent = dirErr;
+  $("#vAdd").hidden = $("#cAdd").hidden = !canWrite || !!dirErr;
+  const sel = (el, arr, first, cur) => { el.innerHTML = `<option value="">${first}</option>` + arr.map(x => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join(""); };
+  if (dstate.mode === "vessels") {
+    sel($("#vBase"), [...new Set(vessels.map(v => v.field).filter(Boolean))].sort(), "All fields", dstate.vbase);
+    renderVessels();
+  } else {
+    sel($("#cField"), [...new Set(contacts.map(c => c.field).filter(Boolean))].sort(), "All fields", dstate.cfield);
+    sel($("#cSect"), [...new Set(contacts.map(c => c.section).filter(Boolean))].sort(), "All sections", dstate.csect);
+    renderContacts();
+  }
+}
+
+function renderVessels() {
+  const seeds = loaded && dirLoaded.vessels && !dirErr && canWrite ? seedCandidates() : [];
+  $("#vSeed").innerHTML = seeds.length ? `<div class="seedbox"><p><b>${seeds.length} vessels</b> are named in your Navy tender items: ${seeds.slice(0, 6).map(v => esc(v.name)).join(", ")}${seeds.length > 6 ? " and more" : ""}. Add them to the list to start recording their equipment.</p><button class="btn primary" id="vSeedBtn" type="button">Add ${seeds.length} vessels</button></div>` : "";
+  const sb = $("#vSeedBtn");
+  if (sb) sb.onclick = async () => {
+    sb.disabled = true;
+    let n = 0;
+    for (const v of seeds) {
+      try { await db.collection("vessels").doc(v.id).set({name: v.name, aliases: v.aliases, field: v.field, type: "", hullNo: "", notes: "", equipment: [], createdAt: TODAY, updatedAt: new Date().toISOString()}); n++; sb.textContent = `Adding… ${n}/${seeds.length}`; }
+      catch (e) { toast("Stopped: " + (e.message || e.code)); break; }
+    }
+    if (n) toast(n + " vessels added");
+  };
+  const q = dstate.vq.trim().toLowerCase();
+  const arr = vessels.filter(v => {
+    if (dstate.vbase && v.field !== dstate.vbase) return false;
+    if (q) {
+      const hay = [v.name, v.type, v.field, v.hullNo, v.notes, ...(v.aliases || []), ...(v.equipment || []).flatMap(e => [e.category, e.make, e.model, e.serial, e.location, e.notes])].join(" ").toLowerCase();
+      if (!q.split(/\s+/).every(x => hay.includes(x))) return false;
+    }
+    return true;
+  }).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  $("#vList").innerHTML = arr.map(v => {
+    const eq = v.equipment || [];
+    const ts = vesselTenders(v);
+    const models = seenModels(ts);
+    const main = eq.filter(e => /engine|generator|dg\b/i.test(e.category || ""));
+    const shown = (main.length ? main : eq).slice(0, 3);
+    return `<button type="button" class="vcard" data-v="${esc(v.id)}">
+      <div class="sub">${esc([v.type, v.field].filter(Boolean).join(" · ") || "Type and field not set")}${v.hullNo ? " · " + esc(v.hullNo) : ""}</div>
+      <h3>${esc(v.name)}</h3>
+      <div class="eqs">${shown.length ? shown.map(e => `<span><b>${esc(e.category || "Equipment")}</b> ${esc(eqLine(e))}${e.serial ? ` <span class="mono sub">${esc(e.serial)}</span>` : ""}</span>`).join("") + (eq.length > shown.length ? `<span class="sub">+${eq.length - shown.length} more items</span>` : "") : `<span class="sub">No equipment recorded yet</span>`}</div>
+      ${models.length ? `<div><span class="sub">Seen in tenders:</span> ${models.map(m => `<span class="mchip">${esc(m)}</span>`).join("")}</div>` : ""}
+      <div class="meta"><span>${eq.length} equipment</span><span>${ts.length} tender${ts.length === 1 ? "" : "s"}</span><span>${vContacts(v).length} contacts</span></div>
+    </button>`;
+  }).join("");
+  $("#vList").querySelectorAll("[data-v]").forEach(b => b.onclick = () => openVessel(b.dataset.v));
+  const em = $("#vEmpty"); em.hidden = arr.length > 0 || !!dirErr;
+  em.textContent = !dirLoaded.vessels ? "Loading vessels…" : vessels.length ? "No vessels match these filters." : "No vessels yet. Use + Add vessel, or add the vessels found in your tenders above.";
+}
+
+function contactCard(c) {
+  const phones = [c.phone, c.phone2].filter(Boolean);
+  return `<div class="ccard" data-c="${esc(c.id)}" role="button" tabindex="0">
+    <div>${c.section ? `<span class="secttag">${esc(c.section)}</span>` : ""}${c.vessel ? `<span class="sub">${esc(c.vessel)}</span>` : ""}</div>
+    <b>${esc(c.name)}</b>
+    <span class="sub">${esc([c.designation, c.org].filter(Boolean).join(" · "))}</span>
+    ${phones.length ? `<div class="ph">${phones.map(p => `<a href="tel:${esc(String(p).replace(/[^\d+]/g, ""))}">${esc(p)}</a>`).join("")}</div>` : ""}
+    ${c.email ? `<div class="em">${esc(c.email)}</div>` : ""}
+    ${c.notes ? `<div class="rem">${esc(c.notes)}</div>` : ""}
+  </div>`;
+}
+function renderContacts() {
+  const q = dstate.cq.trim().toLowerCase();
+  const arr = contacts.filter(c => {
+    if (dstate.cfield && c.field !== dstate.cfield) return false;
+    if (dstate.csect && c.section !== dstate.csect) return false;
+    if (q) { const hay = [c.name, c.designation, c.org, c.field, c.section, c.vessel, c.phone, c.phone2, c.email, c.notes].join(" ").toLowerCase(); if (!q.split(/\s+/).every(x => hay.includes(x))) return false; }
+    return true;
+  });
+  const groups = {};
+  arr.forEach(c => (groups[c.field || ""] = groups[c.field || ""] || []).push(c));
+  const order = Object.keys(groups).sort((a, b) => !a ? 1 : !b ? -1 : a.localeCompare(b));
+  const so = s => { const i = SECTIONS.indexOf(s); return i < 0 ? 99 : i; };
+  $("#cList").innerHTML = order.map(f => `<div class="cgroup"><h3>${esc(f || "Field not set")} <span>${groups[f].length} contact${groups[f].length === 1 ? "" : "s"}</span></h3>
+    <div class="cgrid">${groups[f].sort((a, b) => so(a.section) - so(b.section) || String(a.name).localeCompare(String(b.name))).map(contactCard).join("")}</div></div>`).join("");
+  $("#cList").querySelectorAll("[data-c]").forEach(el => {
+    el.onclick = e => { if (!e.target.closest("a")) openContact(el.dataset.c); };
+    el.onkeydown = e => { if (e.key === "Enter") openContact(el.dataset.c); };
+  });
+  const em = $("#cEmpty"); em.hidden = arr.length > 0 || !!dirErr;
+  em.textContent = !dirLoaded.contacts ? "Loading contacts…" : contacts.length ? "No contacts match these filters." : "No contacts yet. Use + Add contact to record who handles each step at each field.";
+}
+
+$("#dirMode").querySelectorAll("button").forEach(b => b.onclick = () => { dstate.mode = b.dataset.m; try { localStorage.setItem("td-dir", dstate.mode); } catch (e) {} renderDir(); });
+let vqT, cqT;
+$("#vq").oninput = e => { clearTimeout(vqT); vqT = setTimeout(() => { dstate.vq = e.target.value; renderVessels(); }, 120); };
+$("#cq").oninput = e => { clearTimeout(cqT); cqT = setTimeout(() => { dstate.cq = e.target.value; renderContacts(); }, 120); };
+$("#vBase").onchange = e => { dstate.vbase = e.target.value; renderVessels(); };
+$("#cField").onchange = e => { dstate.cfield = e.target.value; renderContacts(); };
+$("#cSect").onchange = e => { dstate.csect = e.target.value; renderContacts(); };
+$("#vAdd").onclick = () => openVessel(null);
+$("#cAdd").onclick = () => openContact(null, {field: dstate.cfield, section: dstate.csect});
+
+/* --- shared drawer helpers --- */
+function showDrawer(html) {
+  state.open = null;
+  const dr = $("#drawer"); dr.innerHTML = html; dr.hidden = false; $("#scrim").hidden = false;
+  dr.querySelector(".dbody").scrollTop = 0;
+  dr.querySelector("[data-close]")?.addEventListener("click", closeDrawer);
+  dr.querySelectorAll(".x").forEach(b => b.onclick = closeDrawer);
+  return dr;
+}
+const fld = (id, label, val, attrs = "", wide = false) => `<div class="fld${wide ? " wide" : ""}"><label for="${id}">${label}</label><input id="${id}" value="${esc(val ?? "")}" ${attrs}></div>`;
+function armDelete(btn, note, what, run) {
+  let armed = false;
+  btn.onclick = async () => {
+    if (!armed) { armed = true; btn.textContent = "Click again to delete"; note.textContent = `This removes the ${what} for everyone.`; return; }
+    btn.disabled = true;
+    try { await run(); closeDrawer(); } catch (e) { note.textContent = "Could not delete: " + (e.message || e.code); btn.disabled = false; }
+  };
+}
+
+/* --- vessel record --- */
+const eqRowHtml = (e = {}) => `<div class="eq">
+  <input class="e-cat" list="dl-eqcat" placeholder="Equipment" value="${esc(e.category)}" aria-label="Equipment">
+  <input class="e-make" list="dl-make" placeholder="Make" value="${esc(e.make)}" aria-label="Make">
+  <input class="e-model" placeholder="Model" value="${esc(e.model)}" aria-label="Model">
+  <input class="e-serial mono" placeholder="Serial no." value="${esc(e.serial)}" aria-label="Serial number">
+  <input class="e-qty" inputmode="numeric" placeholder="Qty" value="${esc(e.qty ?? "")}" aria-label="Quantity">
+  <input class="e-loc" placeholder="Position / notes" value="${esc(e.location)}" aria-label="Position or notes">
+  <button type="button" class="btn ghost e-del" aria-label="Remove item">×</button></div>`;
+const readEq = box => [...box.querySelectorAll(".eq")].map(r => {
+  const g = c => r.querySelector(c).value.trim(); const q = g(".e-qty");
+  return {category: g(".e-cat"), make: g(".e-make"), model: g(".e-model"), serial: g(".e-serial"), qty: q && !isNaN(q) ? Number(q) : null, location: g(".e-loc")};
+}).filter(e => e.category || e.make || e.model || e.serial || e.location);
+
+function openVessel(id) {
+  const v = id ? vById.get(id) : {name: "", type: "", field: dstate.vbase || "", hullNo: "", aliases: [], notes: "", equipment: []};
+  if (!v) return;
+  const ts = id ? vesselTenders(v) : [];
+  const cs = id ? vContacts(v) : [];
+  const models = seenModels(ts);
+  const dr = showDrawer(`
+    <div class="dhead"><div class="t"><div class="sub">${id ? "Vessel" : "New vessel"}${v.field ? " · " + esc(v.field) : ""}</div><h2>${esc(v.name || "Add a vessel")}</h2></div><button class="x" aria-label="Close">×</button></div>
+    <div class="dbody">
+      <div class="sect"><h3>Vessel</h3><div class="grid">
+        ${fld("v-name", 'Name <span class="req">*</span>', v.name, 'placeholder="e.g. BNS Shadhinota"')}
+        ${fld("v-type", "Type / class", v.type, 'placeholder="e.g. Corvette, Patrol craft, Tug"')}
+        ${fld("v-field", "Field / base", v.field, 'list="dl-field"')}
+        ${fld("v-hull", "Pennant / hull no.", v.hullNo)}
+        ${fld("v-alias", "Other spellings used in tenders", (v.aliases || []).join(", "), 'placeholder="Comma separated, e.g. shadhinota, sahadhinota"', true)}
+        <div class="fld wide"><label for="v-notes">Notes</label><textarea id="v-notes">${esc(v.notes)}</textarea></div>
+      </div></div>
+      <div class="sect"><h3>Equipment list</h3>
+        <div class="eqhead"><span>Equipment</span><span>Make</span><span>Model</span><span>Serial no.</span><span>Qty</span><span>Position / notes</span><span></span></div>
+        <div class="eqtable" id="eqBox">${(v.equipment || []).map(eqRowHtml).join("")}</div>
+        <div class="actions" style="margin-top:8px"><button type="button" class="btn" id="eqAdd">+ Add equipment</button>${models.length ? `<span class="note">Engine models seen in this vessel's tenders: ${models.map(m => `<span class="mchip">${esc(m)}</span>`).join("")}</span>` : ""}</div>
+      </div>
+      ${id ? `<div class="sect"><h3>Contacts on this vessel</h3>${cs.length ? `<div class="cgrid">${cs.map(contactCard).join("")}</div>` : '<p class="sub">No contacts linked to this vessel yet.</p>'}
+        <div class="actions" style="margin-top:8px"><button type="button" class="btn" id="vcAdd">+ Add contact for this vessel</button></div></div>
+      <div class="sect"><h3>Tenders for this vessel (${ts.length})</h3>${ts.length ? `<div class="lt">${ts.map(t => `<button type="button" data-t="${t.id}"><span><b>S/N ${esc(t.sn ?? "")}</b> ${esc(t.item)}<div class="mono sub">${esc(t.tenderNo)}</div></span><span><span class="pill ${pillCls(t.result)}">${esc(t.result || "—")}</span><div class="sub" style="text-align:right">${fmtN(t.bidAmount)}</div></span></button>`).join("")}</div>` : '<p class="sub">No tender items mention this vessel. Add the spellings used in tenders above to link them.</p>'}</div>
+      <div class="sect"><h3>Danger zone</h3><div class="actions" style="margin-top:0"><button class="btn" id="vDel">Delete vessel</button><span class="note" id="vDelNote"></span></div></div>` : ""}
+    </div>
+    <div class="dfoot"><button class="btn primary" id="vSave">${id ? "Save changes" : "Add vessel"}</button><button class="btn" data-close>Close</button><span class="note" id="vNote"></span></div>`);
+  const box = $("#eqBox");
+  $("#eqAdd").onclick = () => { box.insertAdjacentHTML("beforeend", eqRowHtml()); box.lastElementChild.querySelector(".e-cat").focus(); };
+  box.addEventListener("click", e => { if (e.target.closest(".e-del")) e.target.closest(".eq").remove(); });
+  dr.querySelectorAll("[data-t]").forEach(b => b.onclick = () => openTender(b.dataset.t));
+  dr.querySelectorAll(".ccard[data-c]").forEach(el => el.onclick = e => { if (!e.target.closest("a")) openContact(el.dataset.c, {returnVessel: id}); });
+  if ($("#vcAdd")) $("#vcAdd").onclick = () => openContact(null, {vessel: v.name, field: v.field, section: "Vessel (ship staff)", returnVessel: id});
+  if ($("#vDel")) armDelete($("#vDel"), $("#vDelNote"), "vessel and its equipment list", async () => { await db.collection("vessels").doc(id).delete(); toast("Vessel deleted"); });
+  $("#vSave").onclick = async () => {
+    const name = $("#v-name").value.trim();
+    if (!name) { $("#vNote").innerHTML = '<span class="err">Enter the vessel name.</span>'; $("#v-name").focus(); return; }
+    const data = {name, type: $("#v-type").value.trim(), field: $("#v-field").value.trim(), hullNo: $("#v-hull").value.trim(),
+      aliases: $("#v-alias").value.split(",").map(x => x.trim()).filter(Boolean), notes: $("#v-notes").value.trim(), equipment: readEq(box), updatedAt: new Date().toISOString()};
+    let newId = id;
+    if (!id) { newId = "v-" + slug(name); if (vById.has(newId)) newId += "-" + Date.now().toString(36); data.createdAt = TODAY; }
+    $("#vSave").disabled = true;
+    try { await db.collection("vessels").doc(newId).set(data); toast(id ? "Vessel saved" : "Vessel added"); setTimeout(() => openVessel(newId), 250); }
+    catch (e) { $("#vNote").innerHTML = `<span class="err">${e.code === "permission_denied" ? "The database rules don't allow vessels yet. See the note at the top of the Directory." : "Not saved: " + esc(e.message || e.code)}</span>`; $("#vSave").disabled = false; }
+  };
+  if (!canWrite || dirErr) dr.querySelectorAll("input,textarea,#eqAdd,.e-del,#vSave,#vDel,#vcAdd").forEach(el => el.disabled = true);
+}
+
+/* --- contact record --- */
+function openContact(id, preset = {}) {
+  const c = id ? cById.get(id) : {name: "", designation: "", org: "BD NAVY", field: preset.field || "", section: preset.section || "", vessel: preset.vessel || "", phone: "", phone2: "", email: "", notes: ""};
+  if (!c) return;
+  const back = () => preset.returnTo ? openTender(preset.returnTo, "pay") : preset.returnVessel ? openVessel(preset.returnVessel) : closeDrawer();
+  const dr = showDrawer(`
+    <div class="dhead"><div class="t"><div class="sub">${id ? "Contact" : "New contact"}${c.field ? " · " + esc(c.field) : ""}</div><h2>${esc(c.name || "Add a contact")}</h2></div><button class="x" aria-label="Close">×</button></div>
+    <div class="dbody"><div class="sect"><h3>Contact</h3><div class="grid">
+      ${fld("c-name", 'Name <span class="req">*</span>', c.name)}
+      ${fld("c-desig", "Rank / designation", c.designation, 'placeholder="e.g. Lt Cdr, Staff Officer (Bills)"')}
+      ${fld("c-org", "Organisation", c.org, 'list="dl-customer"')}
+      ${fld("c-field", "Field / base", c.field, 'list="dl-field" placeholder="e.g. CTG NSD"')}
+      ${fld("c-sect", "Section / office", c.section, 'list="dl-section" placeholder="e.g. CINS, DTS, Budget Section"')}
+      ${fld("c-vessel", "Vessel (if ship staff)", c.vessel, 'list="dl-vessel"')}
+      ${fld("c-phone", "Phone", c.phone, 'type="tel" inputmode="tel"')}
+      ${fld("c-phone2", "Other phone", c.phone2, 'type="tel" inputmode="tel"')}
+      ${fld("c-email", "Email", c.email, 'type="email" inputmode="email"', true)}
+      <div class="fld wide"><label for="c-notes">Notes</label><textarea id="c-notes" placeholder="e.g. Available Sun–Thu morning, ask for file no.">${esc(c.notes)}</textarea></div>
+    </div></div>
+    ${id ? `<div class="sect"><h3>Danger zone</h3><div class="actions" style="margin-top:0"><button class="btn" id="cDel">Delete contact</button><span class="note" id="cDelNote"></span></div></div>` : ""}
+    </div>
+    <div class="dfoot"><button class="btn primary" id="cSave">${id ? "Save changes" : "Add contact"}</button><button class="btn" id="cBack">${preset.returnTo || preset.returnVessel ? "Back" : "Close"}</button><span class="note" id="cNote"></span></div>`);
+  $("#cBack").onclick = back;
+  if ($("#cDel")) armDelete($("#cDel"), $("#cDelNote"), "contact", async () => { await db.collection("contacts").doc(id).delete(); toast("Contact deleted"); });
+  $("#cSave").onclick = async () => {
+    const g = k => $("#c-" + k).value.trim();
+    if (!g("name")) { $("#cNote").innerHTML = '<span class="err">Enter the contact\'s name.</span>'; $("#c-name").focus(); return; }
+    const data = {name: g("name"), designation: g("desig"), org: g("org"), field: g("field"), section: g("sect"), vessel: g("vessel"), phone: g("phone"), phone2: g("phone2"), email: g("email"), notes: $("#c-notes").value.trim(), updatedAt: new Date().toISOString()};
+    if (!id) data.createdAt = TODAY;
+    $("#cSave").disabled = true;
+    try { await db.collection("contacts").doc(id || ("c" + Date.now().toString(36))).set(data); toast(id ? "Contact saved" : "Contact added"); setTimeout(back, 250); }
+    catch (e) { $("#cNote").innerHTML = `<span class="err">${e.code === "permission_denied" ? "The database rules don't allow contacts yet. See the note at the top of the Directory." : "Not saved: " + esc(e.message || e.code)}</span>`; $("#cSave").disabled = false; }
+  };
+  if (!canWrite || dirErr) dr.querySelectorAll("input,textarea,#cSave,#cDel").forEach(el => el.disabled = true);
+}
+
+/* --- links from tenders and payment steps --- */
+function vesselLinks(t) {
+  const vs = vesselsForTender(t);
+  if (!vs.length) return "";
+  return `<div class="sect"><h3>Vessel</h3><div class="vlinks">${vs.map(v => `<button type="button" class="btn" data-vessel="${esc(v.id)}">${esc(v.name)} · ${(v.equipment || []).length} equipment</button>`).join("")}</div></div>`;
+}
+function followUpHtml(t, step) {
+  const key = String(step).toLowerCase();
+  const vs = vesselsForTender(t);
+  const list = contacts.filter(c => {
+    const sec = String(c.section || "").toLowerCase();
+    const secOk = sec === key || sec.startsWith(key + " ") || (key === "vessel" && sec.startsWith("vessel"));
+    if (!secOk) return false;
+    if (key === "vessel") return vs.some(v => c.vessel && vMatches(v, c.vessel));
+    return !c.field || sameField(c.field, t.base);
+  });
+  const rows = list.map(c => `<div class="row"><b>${esc(c.name)}</b><span class="sub">${esc([c.designation, c.field].filter(Boolean).join(" · "))}</span>${[c.phone, c.phone2].filter(Boolean).map(p => `<a href="tel:${esc(String(p).replace(/[^\d+]/g, ""))}">${esc(p)}</a>`).join("")}</div>`).join("");
+  return `<div class="fu"><div class="sub">Who to follow up with at <b>${esc(step)}</b>${t.base ? " (" + esc(t.base) + ")" : ""}</div>${rows || '<div class="row sub">No contact saved for this office yet.</div>'}
+    ${canWrite && !dirErr ? `<div class="row"><button type="button" class="btn sm" data-fuadd="${esc(step === "Vessel" ? "Vessel (ship staff)" : step)}">+ Add ${esc(step)} contact</button></div>` : ""}</div>`;
+}
+
+function subscribeDirectory() {
+  const onErr = name => e => {
+    dirLoaded[name] = true;
+    dirErr = e.code === "permission_denied"
+      ? "Vessels and contacts can't be saved yet: the Firestore rules only allow the tenders list. Paste the new rules from firestore.rules in the repository into Firebase (Firestore Database > Rules) and press Publish, then reload this page."
+      : "The " + name + " list stopped responding (" + e.code + "). Reload the page to reconnect.";
+    if (state.view === "dir") renderDir();
+  };
+  db.collection("vessels").limit(1000).onSnapshot(snap => {
+    vessels = snap.docs.map(d => ({id: d.id, ...d.data()})); vById = new Map(vessels.map(v => [v.id, v])); dirLoaded.vessels = true;
+    if (state.view === "dir") renderDir();
+  }, onErr("vessels"));
+  db.collection("contacts").limit(1000).onSnapshot(snap => {
+    contacts = snap.docs.map(d => ({id: d.id, ...d.data()})); cById = new Map(contacts.map(c => [c.id, c])); dirLoaded.contacts = true;
+    if (state.view === "dir") renderDir();
+  }, onErr("contacts"));
 }
 
 /* ---------- boot ---------- */
@@ -964,6 +1375,7 @@ renderGauges();
     if (uids.length && user?.profiles) { try { const ps = await user.profiles(uids.slice(0, 64)); for (const u of uids) names[u] = ps?.[u]?.name || ""; } catch (e) {} }
     renderAll();
   }, e => { clearTimeout(timer); status.textContent = "The register stopped responding (" + e.code + "). Reload the page to reconnect."; status.classList.add("warn"); });
+  subscribeDirectory();
 })();
 })();
 </script>

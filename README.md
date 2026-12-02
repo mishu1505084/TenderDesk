@@ -1,6 +1,6 @@
 # Tender Desk
 
-Tender and contract tracker: tender register, deadline calendar, payment tracker with Navy payment steps, competitors and remarks.
+Tender and contract tracker: tender register, deadline calendar, payment tracker with Navy payment steps, competitors and remarks, and a Navy directory of vessels (with equipment lists) and contacts by field.
 
 The site is a static page hosted on GitHub Pages. Data is stored in a Firebase Firestore database behind Google sign-in. No tender data is kept in this repository.
 
@@ -20,6 +20,8 @@ The site is a static page hosted on GitHub Pages. Data is stored in a Firebase F
 3. Replace the example addresses with the Google accounts that should have access, one per line, then **Publish**.
 
 Anyone not on this list is refused, even after signing in.
+
+If you set up the rules before the Directory tab existed, paste the current `firestore.rules` again. The older rules only allowed the tenders list, so vessels and contacts could not be saved.
 
 ### 3. Connect the site to the project
 
@@ -41,7 +43,7 @@ Sign in on the site, open **Account > Import backup…** and choose the backup J
 
 ## Backups
 
-**Account > Download backup (JSON)** saves every tender, with its remarks and payment steps, to one file. The same file can be imported again.
+**Account > Download backup (JSON)** saves every tender (with its remarks and payment steps), vessel and contact to one file. The same file can be imported again.
 
 ## Files
 
